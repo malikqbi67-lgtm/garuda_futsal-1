@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tambah Booking — Garuda Futsal</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="booking" data-tab="booking">
+<div id="app-header"></div>
+<main class="page wrap-form">
+  <div class="title-block">
+    <div>
+      <h1 class="page-title">Tambah Booking</h1>
+      <p class="subtitle" id="sub"></p>
+    </div>
+  </div>
+
+  <form class="panel pad-lg" id="form-booking" novalidate>
+    <div class="grid-2">
+      <div class="field">
+        <label for="nama">Nama Pelanggan</label>
+        <div class="input-wrap"><input class="input" id="nama" autocomplete="off"><span data-icon="person"></span></div>
+        <div class="error-text"></div>
+      </div>
+      <div class="field">
+        <label for="telp">No Telepon</label>
+        <div class="input-wrap"><input class="input" id="telp" inputmode="tel" autocomplete="off"><span data-icon="phone"></span></div>
+        <div class="error-text"></div>
+      </div>
+    </div>
+
+    <div class="label" style="margin-bottom:20px">Pilih Sesi</div>
+    <div class="session-cards">
+      <button type="button" class="session-card" data-s="Siang">
+        <div class="s-name">Siang</div><div class="s-time">08.00 – 15.00</div><div class="s-price">Rp110.000 / jam</div>
+      </button>
+      <button type="button" class="session-card" data-s="Sore">
+        <div class="s-name">Sore</div><div class="s-time">16.00 – 22.00</div><div class="s-price">Rp130.000 / jam</div>
+      </button>
+    </div>
+    <p class="helper strong" id="sess-help"></p>
+
+    <div class="grid-2">
+      <div class="field">
+        <label for="tgl-main">Tanggal Main</label>
+        <div class="input-wrap"><input class="input" id="tgl-main" type="date"><span data-icon="calendar"></span></div>
+        <div class="error-text"></div>
+      </div>
+      <div class="field">
+        <label for="tgl-booking">Tanggal Booking</label>
+        <div class="input-wrap"><input class="input" id="tgl-booking" readonly><span data-icon="calendar"></span></div>
+        <div class="helper">Otomatis diisi tanggal hari ini</div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="field">
+        <label for="jam-mulai">Jam Mulai</label>
+        <input class="input" id="jam-mulai" value="08.00" style="padding-right:16px">
+        <div class="error-text"></div>
+      </div>
+      <div class="field">
+        <label for="jam-selesai">Jam Selesai</label>
+        <input class="input" id="jam-selesai" value="09.00" style="padding-right:16px">
+      </div>
+    </div>
+
+    <div class="label">Estimasi Booking</div>
+    <div class="estimate"><span class="amt" id="est-amt">Rp0</span><span class="formula" id="est-formula"></span></div>
+
+    <div class="btn-row">
+      <button type="button" class="btn btn-light" id="btn-cancel">Batal</button>
+      <button type="submit" class="btn btn-secondary">Simpan Booking</button>
+    </div>
+  </form>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

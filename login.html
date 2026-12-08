@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Masuk | Garuda Futsal</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo"><img src="assets/logo.png" alt="" onerror="this.remove()">G</div>
+      <div><b>Garuda Futsal</b><small>Sistem Booking &amp; Operasional</small></div>
+    </div>
+  </header>
+
+  <main>
+    <h1>Masuk</h1>
+    <div class="sub">Masuk untuk mengelola booking Lapangan Garuda Futsal.</div>
+
+    <form class="panel" id="f">
+      <div class="err" id="err" hidden></div>
+
+      <label for="username">Username</label>
+      <input class="field" id="username" name="username" autocomplete="username" required>
+
+      <label for="password">Password</label>
+      <input class="field" id="password" name="password" type="password" autocomplete="current-password" required>
+
+      <div class="actions"><button class="btn" id="btn" type="submit">Masuk</button></div>
+    </form>
+  </main>
+
+  <script>
+    const f = document.getElementById('f');
+    const err = document.getElementById('err');
+    const btn = document.getElementById('btn');
+
+    // sudah login? langsung ke jadwal
+    fetch('api/me.php').then(r => { if (r.ok) location.href = 'index.html'; });
+
+    f.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      err.hidden = true;
+      btn.disabled = true;
+      try {
+        const r = await fetch('api/login.php', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            username: f.username.value.trim(),
+            password: f.password.value
+          })
+        });
+        const d = await r.json();
+        if (r.ok) { location.href = 'index.html'; return; }
+        err.textContent = d.error || 'Gagal masuk';
+      } catch (x) {
+        err.textContent = 'Tidak dapat terhubung ke server';
+      }
+      err.hidden = false;
+      btn.disabled = false;
+    });
+  </script>
+</body>
+</html>
